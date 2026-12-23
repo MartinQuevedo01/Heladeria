@@ -1,89 +1,58 @@
-# Sistema de Gestión de Heladería
+# HeladerÃ­a
 
-Sistema completo de gestión de artículos de heladería implementado en C# .NET 8 con Windows Forms.
+Sistema de stock para una heladerÃ­a, hecho en C# con Windows Forms. Los artÃ­culos se guardan en una **lista enlazada simple** programada desde cero.
 
-## ?? Descripción
+**[Probar la demo web](https://martinquevedo01.github.io/Heladeria/)** Â· **[Descargar para Windows](https://github.com/MartinQuevedo01/Heladeria/releases/latest)**
 
-Este proyecto implementa un sistema de gestión de heladería utilizando **Lista Enlazada Simple** como estructura de datos dinámica principal, cumpliendo con todos los requisitos del parcial de Programación y Estructuras de Datos (PyED).
+![Demo web: cada sabor es un nodo de la lista, unido al siguiente por un puntero](docs/captura-web.png)
 
-## ??? Características Principales
+La demo web muestra la misma lista como una vitrina. Al cargar, buscar o dar de baja un sabor, se ve quÃ© nodos recorre y quÃ© puntero cambia.
 
-- ? **Lista Enlazada Simple**: Implementación con nodos y punteros
-- ? **Persistencia de Datos**: Archivos secuenciales con StreamReader/StreamWriter
-- ? **CRUD Completo**: Alta, Baja, Modificación y Consulta
-- ? **Interfaz Gráfica**: Windows Forms intuitiva y funcional
-- ? **Cálculo Automático**: Stock = Lotes × 15 (3 cajas de 5 unidades)
-- ? **Validaciones**: Control de errores y formatos
+## QuÃ© hace
 
-## ?? Tecnologías
+- Alta, baja, modificaciÃ³n y bÃºsqueda de artÃ­culos por cÃ³digo.
+- Calcula el stock a partir de los lotes: cada lote son 3 cajas de 5 unidades.
+- Guarda los datos en `heladeria.txt` despuÃ©s de cada cambio.
+- Acepta los precios como se escriben habitualmente: `2500`, `2500,50`, `2500.50` o `2.500,50`.
+- Si el archivo tiene lÃ­neas daÃ±adas, carga el resto y deja una copia del original.
 
-- **Lenguaje**: C# 12.0
-- **Framework**: .NET 8
-- **UI**: Windows Forms
-- **Persistencia**: Archivos de texto (heladeria.txt)
+## CÃ³mo usarlo
 
-## ?? Estructura del Proyecto
+**En Windows:** bajÃ¡ el `.zip` de la [Ãºltima versiÃ³n](https://github.com/MartinQuevedo01/Heladeria/releases/latest), descomprimilo y abrÃ­ `Heladeria.exe`. No hace falta instalar .NET. Como el ejecutable no estÃ¡ firmado, Windows puede mostrar una advertencia la primera vez.
 
-```
-el que vaaaaa/
-??? Articulo.cs         # Clase de entidad Articulo
-??? Nodo.cs             # Clase Nodo para lista enlazada
-??? ListaEnlazada.cs    # Implementación de lista enlazada
-??? Form1.cs            # Lógica del formulario principal
-??? Form1.Designer.cs   # Diseño de la interfaz
-??? Program.cs          # Punto de entrada
-??? README_PARCIAL.md   # Documentación detallada
-```
+**Desde el cÃ³digo**, con el SDK de .NET 10:
 
-## ?? Funcionalidades
-
-### Operaciones Disponibles
-
-1. **Alta de Artículos**: Agregar nuevos productos al inventario
-2. **Baja de Artículos**: Eliminar productos por código (con confirmación)
-3. **Modificación**: Actualizar datos de artículos existentes
-4. **Ver Stock**: Visualizar todos los artículos y stock total
-5. **Búsqueda**: Localizar artículos por código
-6. **Cálculo Automático**: Stock se calcula en tiempo real
-
-## ?? Formato de Datos
-
-El archivo `heladeria.txt` utiliza el formato:
-```
-Codigo|Nombre|Precio|Lotes
-H001|Helado Vainilla|2500.50|10
-H002|Helado Chocolate|2800.00|15
-```
-
-## ?? Instalación y Ejecución
-
-1. Clonar el repositorio:
 ```bash
 git clone https://github.com/MartinQuevedo01/Heladeria.git
+cd Heladeria
+dotnet run --project src/Heladeria.App   # solo en Windows
+dotnet test tests/Heladeria.Tests        # en cualquier sistema
 ```
 
-2. Abrir el proyecto en Visual Studio 2022
+Para la demo web alcanza con abrir `docs/index.html` en el navegador.
 
-3. Compilar y ejecutar (F5)
+## CÃ³mo estÃ¡ organizado
 
-## ?? Conceptos Implementados
+| Carpeta | Contenido |
+| --- | --- |
+| `src/Heladeria.Core` | La lista enlazada, los artÃ­culos, los precios y la lectura del archivo |
+| `src/Heladeria.App` | La ventana de Windows Forms |
+| `tests` | Pruebas de la lÃ³gica en C# (xUnit) y en JavaScript |
+| `docs` | La demo web, en HTML, CSS y JavaScript sin dependencias |
 
-- **Estructuras Dinámicas**: Lista Enlazada con nodos
-- **Manejo de Punteros**: Referencias y reconexión
-- **Persistencia**: Archivos secuenciales
-- **POO**: Encapsulamiento y abstracción
-- **Manejo de Excepciones**: try-catch para validaciones
-- **HEAP vs STACK**: Gestión de memoria explicada
+En cada cambio, GitHub Actions compila, corre las pruebas y abre la aplicaciÃ³n en Windows para comprobar que arranca.
 
-## ????? Autor
+## Formato del archivo
 
-**Martín Quevedo**  
-Parcial de Programación y Estructuras de Datos (PyED)
+Un artÃ­culo por lÃ­nea, con punto decimal: `Codigo|Nombre|Precio|Lotes`.
 
-## ?? Licencia
+```
+H001|Vainilla|2500.50|10
+H002|Chocolate|2800.00|15
+```
 
-Proyecto académico - 2024
+La demo web lee y escribe el mismo archivo, asÃ­ que se pueden pasar los datos de una versiÃ³n a la otra.
 
----
+## Origen
 
-Para más detalles técnicos, consultar [README_PARCIAL.md](README_PARCIAL.md)
+EmpezÃ³ como parcial de ProgramaciÃ³n y Estructuras de Datos. En [PARCIAL.md](PARCIAL.md) estÃ¡n los conceptos que pedÃ­a la materia y dÃ³nde se aplica cada uno.

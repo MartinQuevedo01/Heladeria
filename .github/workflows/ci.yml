@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pruebas de la demo web
+        run: node --test tests/web/lista.test.js
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Compilar
+        run: dotnet build Heladeria.slnx -c Release
+
+      - name: Pruebas
+        run: dotnet test Heladeria.slnx -c Release --no-build
+
+      - name: Armar el ejecutable
+        run: >
+          dotnet publish src/Heladeria.App -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none
+          -o publicar
+
+      - name: Abrir la aplicación y comprobar que arranca
+        shell: pwsh
+        run: |
+          Copy-Item publicar prueba -Recurse
+          $app = Start-Process prueba/Heladeria.exe -PassThru
+          $limite = (Get-Date).AddSeconds(60)
+          do { Start-Sleep -Milliseconds 500; $app.Refresh() } until ($app.HasExited -or $app.MainWindowHandle -ne 0 -or (Get-Date) -gt $limite)
+          if ($app.HasExited) { throw "La aplicación se cerró sola (código $($app.ExitCode))." }
+          if ($app.MainWindowTitle -ne 'Gestión de heladería') { throw "Ventana inesperada: '$($app.MainWindowTitle)'" }
+          Start-Sleep -Seconds 2
+
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          Add-Type 'using System; using System.Runtime.InteropServices; public static class Ventana { [StructLayout(LayoutKind.Sequential)] public struct Rect { public int L, T, R, B; } [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out Rect r); [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint f); }'
+          $r = New-Object Ventana+Rect
+          [void][Ventana]::GetWindowRect($app.MainWindowHandle, [ref]$r)
+          $imagen = New-Object System.Drawing.Bitmap ($r.R - $r.L), ($r.B - $r.T)
+          $g = [System.Drawing.Graphics]::FromImage($imagen)
+          $dc = $g.GetHdc(); [void][Ventana]::PrintWindow($app.MainWindowHandle, $dc, 2); $g.ReleaseHdc($dc)
+          $imagen.Save("$PWD/captura.png")
+
+          [void]$app.CloseMainWindow()
+          if (-not $app.WaitForExit(10000)) { $app.Kill(); throw 'La aplicación no se cerró.' }
+          $antes = (Get-Content publicar/heladeria.txt) -join "`n"
+          $despues = (Get-Content prueba/heladeria.txt) -join "`n"
+          if ($antes -ne $despues) { throw "Abrir y cerrar cambió los datos:`n$despues" }
+
+      - name: Comprimir
+        shell: pwsh
+        run: Compress-Archive publicar/* Heladeria-windows-x64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Heladeria-windows-x64
+          path: |
+            Heladeria-windows-x64.zip
+            captura.png
+
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [web, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Heladeria-windows-x64
+      - name: Crear la versión con el ejecutable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" Heladeria-windows-x64.zip
+          --repo "$GITHUB_REPOSITORY" --title "Heladería $GITHUB_REF_NAME" --generate-notes
