@@ -1,6 +1,6 @@
-﻿namespace el_que_vaaaaa
+﻿namespace Heladeria.App
 {
-    partial class Form1
+    partial class FormPrincipal
     {
         /// <summary>
         ///  Required designer variable.
@@ -45,7 +45,13 @@
             this.btnVerStock = new System.Windows.Forms.Button();
             this.btnBuscar = new System.Windows.Forms.Button();
             this.btnLimpiar = new System.Windows.Forms.Button();
-            this.listBoxArticulos = new System.Windows.Forms.ListBox();
+            this.tablaArticulos = new System.Windows.Forms.ListView();
+            this.colCodigo = new System.Windows.Forms.ColumnHeader();
+            this.colNombre = new System.Windows.Forms.ColumnHeader();
+            this.colPrecio = new System.Windows.Forms.ColumnHeader();
+            this.colLotes = new System.Windows.Forms.ColumnHeader();
+            this.colStock = new System.Windows.Forms.ColumnHeader();
+            this.lblEstado = new System.Windows.Forms.Label();
             this.lblTitulo = new System.Windows.Forms.Label();
             this.groupBoxDatos.SuspendLayout();
             this.SuspendLayout();
@@ -67,7 +73,7 @@
             this.groupBoxDatos.Size = new System.Drawing.Size(400, 230);
             this.groupBoxDatos.TabIndex = 0;
             this.groupBoxDatos.TabStop = false;
-            this.groupBoxDatos.Text = "Datos del Artículo";
+            this.groupBoxDatos.Text = "Datos del artículo";
             // 
             // txtCodigo
             // 
@@ -89,7 +95,6 @@
             this.txtPrecio.Name = "txtPrecio";
             this.txtPrecio.Size = new System.Drawing.Size(280, 27);
             this.txtPrecio.TabIndex = 2;
-            this.txtPrecio.TextChanged += new System.EventHandler(this.txtLotes_TextChanged);
             // 
             // txtLotes
             // 
@@ -196,7 +201,7 @@
             this.btnVerStock.Name = "btnVerStock";
             this.btnVerStock.Size = new System.Drawing.Size(120, 40);
             this.btnVerStock.TabIndex = 4;
-            this.btnVerStock.Text = "Ver Stock";
+            this.btnVerStock.Text = "Ver stock";
             this.btnVerStock.UseVisualStyleBackColor = false;
             this.btnVerStock.Click += new System.EventHandler(this.btnVerStock_Click);
             // 
@@ -220,34 +225,86 @@
             this.btnLimpiar.UseVisualStyleBackColor = true;
             this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // 
-            // listBoxArticulos
+            // tablaArticulos
             // 
-            this.listBoxArticulos.FormattingEnabled = true;
-            this.listBoxArticulos.HorizontalScrollbar = true;
-            this.listBoxArticulos.ItemHeight = 20;
-            this.listBoxArticulos.Location = new System.Drawing.Point(430, 60);
-            this.listBoxArticulos.Name = "listBoxArticulos";
-            this.listBoxArticulos.Size = new System.Drawing.Size(540, 344);
-            this.listBoxArticulos.TabIndex = 7;
-            this.listBoxArticulos.SelectedIndexChanged += new System.EventHandler(this.listBoxArticulos_SelectedIndexChanged);
+            this.tablaArticulos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tablaArticulos.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.colCodigo,
+            this.colNombre,
+            this.colPrecio,
+            this.colLotes,
+            this.colStock});
+            this.tablaArticulos.FullRowSelect = true;
+            this.tablaArticulos.GridLines = true;
+            this.tablaArticulos.HideSelection = false;
+            this.tablaArticulos.Location = new System.Drawing.Point(430, 68);
+            this.tablaArticulos.MultiSelect = false;
+            this.tablaArticulos.Name = "tablaArticulos";
+            this.tablaArticulos.Size = new System.Drawing.Size(540, 342);
+            this.tablaArticulos.TabIndex = 7;
+            this.tablaArticulos.UseCompatibleStateImageBehavior = false;
+            this.tablaArticulos.View = System.Windows.Forms.View.Details;
+            this.tablaArticulos.Resize += new System.EventHandler(this.tablaArticulos_Resize);
+            this.tablaArticulos.SelectedIndexChanged += new System.EventHandler(this.tablaArticulos_SelectedIndexChanged);
+            // 
+            // colCodigo
+            // 
+            this.colCodigo.Text = "Código";
+            this.colCodigo.Width = 80;
+            // 
+            // colNombre
+            // 
+            this.colNombre.Text = "Nombre";
+            this.colNombre.Width = 200;
+            // 
+            // colPrecio
+            // 
+            this.colPrecio.Text = "Precio";
+            this.colPrecio.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.colPrecio.Width = 100;
+            // 
+            // colLotes
+            // 
+            this.colLotes.Text = "Lotes";
+            this.colLotes.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.colLotes.Width = 65;
+            // 
+            // colStock
+            // 
+            this.colStock.Text = "Stock";
+            this.colStock.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.colStock.Width = 70;
+            // 
+            // lblEstado
+            // 
+            this.lblEstado.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblEstado.AutoEllipsis = true;
+            this.lblEstado.Location = new System.Drawing.Point(12, 424);
+            this.lblEstado.Name = "lblEstado";
+            this.lblEstado.Size = new System.Drawing.Size(958, 24);
+            this.lblEstado.TabIndex = 9;
             // 
             // lblTitulo
             // 
             this.lblTitulo.AutoSize = true;
             this.lblTitulo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblTitulo.Location = new System.Drawing.Point(300, 15);
+            this.lblTitulo.Location = new System.Drawing.Point(12, 12);
             this.lblTitulo.Name = "lblTitulo";
             this.lblTitulo.Size = new System.Drawing.Size(384, 37);
             this.lblTitulo.TabIndex = 8;
-            this.lblTitulo.Text = "Sistema Gestión de Heladería";
+            this.lblTitulo.Text = "Gestión de heladería";
             // 
-            // Form1
+            // FormPrincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(982, 423);
+            this.ClientSize = new System.Drawing.Size(982, 456);
             this.Controls.Add(this.lblTitulo);
-            this.Controls.Add(this.listBoxArticulos);
+            this.Controls.Add(this.lblEstado);
+            this.Controls.Add(this.tablaArticulos);
             this.Controls.Add(this.btnLimpiar);
             this.Controls.Add(this.btnBuscar);
             this.Controls.Add(this.btnVerStock);
@@ -255,10 +312,11 @@
             this.Controls.Add(this.btnBaja);
             this.Controls.Add(this.btnAlta);
             this.Controls.Add(this.groupBoxDatos);
-            this.Name = "Form1";
-            this.Text = "Gestión Heladería - Parcial PyED";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
-            this.Load += new System.EventHandler(this.Form1_Load);
+            this.Name = "FormPrincipal";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Gestión de heladería";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormPrincipal_FormClosing);
+            this.Load += new System.EventHandler(this.FormPrincipal_Load);
             this.groupBoxDatos.ResumeLayout(false);
             this.groupBoxDatos.PerformLayout();
             this.ResumeLayout(false);
@@ -284,7 +342,13 @@
         private System.Windows.Forms.Button btnVerStock;
         private System.Windows.Forms.Button btnBuscar;
         private System.Windows.Forms.Button btnLimpiar;
-        private System.Windows.Forms.ListBox listBoxArticulos;
+        private System.Windows.Forms.ListView tablaArticulos;
+        private System.Windows.Forms.ColumnHeader colCodigo;
+        private System.Windows.Forms.ColumnHeader colNombre;
+        private System.Windows.Forms.ColumnHeader colPrecio;
+        private System.Windows.Forms.ColumnHeader colLotes;
+        private System.Windows.Forms.ColumnHeader colStock;
+        private System.Windows.Forms.Label lblEstado;
         private System.Windows.Forms.Label lblTitulo;
     }
 }

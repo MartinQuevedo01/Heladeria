@@ -1,0 +1,5 @@
+H001|Vainilla|2500.50|10
+H002|Chocolate|2800.00|15
+H003|Frutilla|2600.75|8
+H004|Dulce de leche|3000.00|20
+H005|Menta granizada|2450.00|12

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Heladeria.App/Heladeria.App.csproj" />
+    <Project Path="src/Heladeria.Core/Heladeria.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Heladeria.Tests/Heladeria.Tests.csproj" />
+  </Folder>
+</Solution>
