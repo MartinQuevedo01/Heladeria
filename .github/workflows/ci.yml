@@ -87,9 +87,15 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: Heladeria-windows-x64
-      - name: Crear la versión con el ejecutable
+      - name: Publicar el ejecutable en la versión
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "$GITHUB_REF_NAME" Heladeria-windows-x64.zip
-          --repo "$GITHUB_REPOSITORY" --title "Heladería $GITHUB_REF_NAME" --generate-notes
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Si la versión se creó desde la web de GitHub, solo falta agregarle el archivo
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" Heladeria-windows-x64.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" Heladeria-windows-x64.zip \
+              --title "Heladería $GITHUB_REF_NAME" --generate-notes
+          fi
